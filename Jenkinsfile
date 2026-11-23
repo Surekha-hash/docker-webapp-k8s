@@ -14,18 +14,18 @@ pipeline {
                 sh "mvn clean install"
             }
         }
-       // stage('sonar scanning') {
-         //   steps {
-           //     withSonarQubeEnv('mysonar') {
-             //       sh "mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=myproject"
-            //}
-        //}
-    //}
-    //stage('quality gate') {
-      //  steps {
-        //    waitForQualityGate abortPipeline: true, credentialsId: 'sonar-cred'
-        //}
-    //}
+       stage('sonar scanning') {
+            steps {
+                withSonarQubeEnv('mysonar') {
+                    sh "mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=myproject"
+            }
+        }
+    }
+    stage('quality gate') {
+        steps {
+            waitForQualityGate abortPipeline: true, credentialsId: 'sonar-cred'
+        }
+    }
     stage('artifacts') {
         steps {
             echo "Add you nexus script here"
